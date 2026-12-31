@@ -1,0 +1,56 @@
+{
+ "schema": "fieldwork/example-provenance/1",
+ "retrieved": "2026-12-31",
+ "title": "Klebsiella pneumoniae in two ICUs in Hanoi",
+ "source": {
+  "title": "Evidence of widespread endemic populations of highly multidrug resistant Klebsiella pneumoniae in hospital settings in Hanoi, Vietnam: a prospective cohort study",
+  "authors": [
+   "My H Pham",
+   "Le Thi Hoi",
+   "Mathew A Beale",
+   "Fahad A Khokhar",
+   "Nguyen Thi Hoa",
+   "Patrick Musicha",
+   "and others"
+  ],
+  "publishedIn": "The Lancet Microbe, 2023, 4: e255-e263",
+  "doi": "10.1016/S2666-5247(22)00338-X",
+  "pubmed": "36801013",
+  "file": {
+   "name": "mmc2.xlsx",
+   "what": "Appendix 2",
+   "bytes": 293834,
+   "sha256": "f04340fa419ce645c26e9d07445ea60c69541e7f24c0e4642450c6b2733d7196",
+   "keptAs": "data/mmc2.xlsx, byte for byte",
+   "checkedHow": "Downloaded by the practitioner from the article's page; read with openpyxl and with Fieldwork's reader, which agree on every cell"
+  },
+  "sequences": "ENA study PRJEB28400; the appendix's ena_accession sheet maps laneid to sample and run accessions. Not used."
+ },
+ "licence": "The article is CC BY 4.0; the appendix is posted as supplied by the authors and states no licence of its own.",
+ "breakpoints": {
+  "source": "EUCAST Clinical breakpoint tables v17.0, Enterobacterales sheet, valid 2027-01-01 to 2027-12-31",
+  "file": "v_17.0_Breakpoint_Tables.xlsx, 2,669,351 bytes, sha256 5354cede…, not carried (c) EUCAST",
+  "quotedIn": "data/eucast-v17-breakpoints.csv",
+  "checked": "Every pair of numbers read again from the file on 2026-12-31, footnote superscripts separated from the numbers"
+ },
+ "file": {
+  "sheets": [
+   "ena_accession",
+   "genotypic data",
+   "phenotypic data",
+   "ST15-global context",
+   "admission data"
+  ],
+  "isolates": 357,
+  "patients": 69,
+  "environmentalSamples": 34,
+  "checked": "357 laneids in both sheets, one-to-one. 323 patient isolates (212 stool, 92 sputum, 13 urine, 6 pus); 34 from bed spaces."
+ },
+ "limits": [
+  "The panel's calls (VitekSR…) are the VITEK 2 advanced expert system's, not a reading of the MIC against any one set of breakpoints.",
+  "Every isolate grew on an ESBL or a carbapenem selective plate; susceptible strains neither admits are missing.",
+  "15 cre_esbl_vre values are written 'ESBL ' with a trailing space; one species is 'K. Pneumoniae'.",
+  "The sample type column's header holds a spreadsheet formula's remains; the round column is spelled coTTection_times.",
+  "12 bed-space samples have the outcome 'alive'."
+ ]
+}

@@ -1,0 +1,21 @@
+drug,agent,S_at_most,R_above,divide_by,eucast_row,note
+Amikacin,Amikacin,8,8,1,Amikacin (infections originating from the urinary tract),"The row for systemic infections gives the same numbers, bracketed: for use only with other active therapy"
+AmoxClav,Amoxicillin-clavulanic acid,8,8,1,Amoxicillin-clavulanic acid iv,
+Ampicillin,Ampicillin,8,8,1,Ampicillin iv,
+Aztreonam,Aztreonam,1,4,1,Aztreonam,
+Cefalotin,Cefalotin,,,1,,No breakpoint: cefalotin is not in the table
+Cefepime,Cefepime,1,4,1,Cefepime,
+Cefotaxime,Cefotaxime,1,2,1,Cefotaxime (indications other than meningitis),
+Cefoxitin,Cefoxitin,,,1,Cefoxitin (screen only),No breakpoint: a screening test only
+Ceftazidime,Ceftazidime,1,4,1,Ceftazidime,
+Cefuroxime,Cefuroxime iv,0.001,8,1,"Cefuroxime iv, E. coli, Klebsiella spp. (except K. aerogenes), Raoultella spp. and P. mirabilis",
+CefuroximeAxetil,Cefuroxime oral,8,8,1,"Cefuroxime oral (uncomplicated UTI only), E. coli, Klebsiella spp. (except K. aerogenes), Raoultella spp. and P. mirabilis",Uncomplicated urinary tract infection only
+Ciprofloxacin,Ciprofloxacin,0.25,0.5,1,Ciprofloxacin (indications other than meningitis),
+Ertapenem,Ertapenem,0.25,0.25,1,Ertapenem,Revised in version 17.0
+Gentamicin,Gentamicin,2,2,1,Gentamicin (infections originating from the urinary tract),"The row for systemic infections gives the same numbers, bracketed: for use only with other active therapy"
+Meropenem,Meropenem,1,4,1,Meropenem (indications other than meningitis),Revised in version 17.0
+PipTaz,Piperacillin-tazobactam,8,8,1,Piperacillin-tazobactam,
+Tigecycline,Tigecycline,,,1,"Tigecycline, E. coli and C. koseri","No breakpoint for Klebsiella: the table gives one for E. coli and C. koseri only"
+Tobramycin,Tobramycin,2,2,1,Tobramycin (infections originating from the urinary tract),"The row for systemic infections gives the same numbers, bracketed: for use only with other active therapy"
+Trimethoprim,Trimethoprim,2,2,1,"Trimethoprim (uncomplicated UTI only), E. coli and Klebsiella spp. (except K. aerogenes)",Uncomplicated urinary tract infection only
+TrimethoSulf,Trimethoprim-sulfamethoxazole,0.5,0.5,20,"Trimethoprim-sulfamethoxazole, Enterobacterales except Serratia spp.","Breakpoints are expressed as the trimethoprim concentration, in the ratio 1:19; the panel writes both together, so its MIC is divided by 20"

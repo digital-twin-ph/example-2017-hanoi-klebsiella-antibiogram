@@ -1,0 +1,30 @@
+Klebsiella pneumoniae in two ICUs in Hanoi
+==========================================
+
+Source:   Pham MH, Hoi LT, Beale MA, Khokhar FA, Hoa NT, Musicha P, and
+          others. Evidence of widespread endemic populations of highly
+          multidrug resistant Klebsiella pneumoniae in hospital settings in
+          Hanoi, Vietnam: a prospective cohort study. Lancet Microbe 2023;
+          4: e255-63. doi:10.1016/S2666-5247(22)00338-X
+          Appendix 2 (mmc2.xlsx), downloaded from the article's page on
+          2026-12-31 (293,834 bytes, sha256
+          f04340fa419ce645c26e9d07445ea60c69541e7f24c0e4642450c6b2733d7196),
+          kept as data/mmc2.xlsx.
+
+Terms:    The article is open access under CC BY 4.0. The appendix is
+          posted "as supplied by the authors" and states no licence of its
+          own. The authors published it de-identified; it is carried as
+          published, patients' dates, beds and outcomes included.
+
+Sequences: The isolates' reads are in the European Nucleotide Archive,
+          study PRJEB28400; the appendix's ena_accession sheet maps each
+          isolate to its sample and run. They are not used here.
+
+Breakpoints: EUCAST. Breakpoint tables for interpretation of MICs and zone
+          diameters, version 17.0, valid from 2027-01-01. www.eucast.org.
+          (c) EUCAST. data/eucast-v17-breakpoints.csv quotes the numbers used
+          for the panel's drugs, each with the row it comes from; the table
+          itself is not carried.
+
+Changed:  Nothing in the appendix. The breakpoint CSV is this repository's
+          own. The LICENSE file (CC0) covers this repository's own files.

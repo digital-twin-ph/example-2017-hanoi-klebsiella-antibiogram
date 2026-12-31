@@ -1,0 +1,1315 @@
+{
+ "schema": "fieldwork/manual/1",
+ "example": "example-2017-hanoi-klebsiella-antibiogram",
+ "intro": "Builds this example in Fieldwork from an empty canvas. The files are this repository’s own, chosen from a copy you have downloaded.",
+ "workflows": [
+  {
+   "name": "Which drugs still work on K. pneumoniae from two ICUs in Hanoi, read against EUCAST v17?",
+   "steps": [
+    {
+     "click": "#new-project",
+     "label": "New project",
+     "opens": "New project"
+    },
+    {
+     "fill": "project-name-input",
+     "label": "Name",
+     "value": "Klebsiella pneumoniae in two ICUs in Hanoi",
+     "dialog": "New project"
+    },
+    {
+     "click": "label:has(input[name=\"project-target-new\"][value=\"publication\"])",
+     "label": "Publication",
+     "dialog": "New project"
+    },
+    {
+     "click": "label:has(input[name=\"project-target-new\"][value=\"gallery\"])",
+     "label": "Gallery",
+     "dialog": "New project"
+    },
+    {
+     "click": "#project-create",
+     "label": "Create project",
+     "dialog": "New project"
+    },
+    {
+     "fill": "workflow-name-edit",
+     "view": "project",
+     "label": "This workflow’s name — the question it answers",
+     "value": "Which drugs still work on K. pneumoniae from two ICUs in Hanoi, read against EUCAST v17?"
+    },
+    {
+     "note": "357 K. pneumoniae isolates from 69 patients in the intensive care units of Bach Mai Hospital and the National Hospital for Tropical Diseases, Hanoi, June 2017 to January 2018, and from their bed spaces. Every swab was grown on two selective plates, one for ESBL producers and one for carbapenem-resistant organisms, and the panel measured each isolate’s MIC to 20 drugs. The question: which drugs still work, read against today’s breakpoints rather than the instrument’s own calls."
+    },
+    {
+     "source": {
+      "what": "Appendix 2 of Pham and others, Lancet Microbe 2023 (doi:10.1016/S2666-5247(22)00338-X, CC BY 4.0), one sheet of susceptibility tests and one of isolates, byte for byte",
+      "names": [
+       "mmc2.xlsx"
+      ],
+      "from": "this repository, under data/"
+     }
+    },
+    {
+     "note": "The workbook has five sheets. Its phenotypic data sheet holds each isolate’s MIC as the panel wrote it, with its bound in the same cell (<=2, >=32, 16), and the panel’s own call beside it. They are read as written, so every column is a key."
+    },
+    {
+     "add": "table_input",
+     "as": "tests"
+    },
+    {
+     "select": "tests"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Tabular data"
+    },
+    {
+     "file": "table-file",
+     "label": "CSV, Excel, Stata, Parquet or PSMSL file",
+     "path": "data/mmc2.xlsx",
+     "dialog": "Tabular data"
+    },
+    {
+     "choose": "table-sheet",
+     "label": "Sheet",
+     "value": "phenotypic data",
+     "dialog": "Tabular data"
+    },
+    {
+     "choose": "table-shape",
+     "label": "Shape of the file",
+     "value": "wide",
+     "shown": "Wide · one row per subject, a column per variable",
+     "dialog": "Tabular data"
+    },
+    {
+     "click": "#table-keys-choose",
+     "label": "Include these columns…",
+     "opens": "Key columns",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-keys-paste",
+     "label": "Columns to keep, pasted or typed",
+     "value": "ID, laneid, VitekMICAmikacin, VitekSRAmikacin, VitekMICAmoxClav, VitekSRAmoxClav, VitekMICAmpicillin, VitekSRAmpicillin, VitekMICAztreonam, VitekSRAztreonam, VitekMICCefalotin, VitekSRCefalotin, VitekMICCefepime, VitekSRCefepime, VitekMICCefotaxime, VitekSRCefotaxime, VitekMICCefoxitin, VitekSRCefoxitin, VitekMICCeftazidime, VitekSRCeftazidime, VitekMICCefuroxime, VitekSRCefuroxime, VitekMICCefuroximeAxetil, VitekSRCefuroximeAxetil, VitekMICCiprofloxacin, VitekSRCiprofloxacin, VitekMICErtapenem, VitekSRErtapenem, VitekMICGentamicin, VitekSRGentamicin, VitekMICMeropenem, VitekSRMeropenem, VitekMICPipTaz, VitekSRPipTaz, VitekMICTigecycline, VitekSRTigecycline, VitekMICTobramycin, VitekSRTobramycin, VitekMICTrimethoprim, VitekSRTrimethoprim, VitekMICTrimethoSulf, VitekSRTrimethoSulf",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-keys-keep",
+     "label": "Keep these",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-keys-done",
+     "label": "Done",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-dialog #config-apply",
+     "label": "Apply",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "Susceptibility tests, one row per isolate"
+    },
+    {
+     "click": "[data-label-form=\"table-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "note": "Its genotypic data sheet ties each isolate to a patient, a round of sampling (T1 to T10), a specimen (ST stool, SP sputum, UR urine, PS pus, ENV a bed space) and the plate it grew on (cre_esbl_vre)."
+    },
+    {
+     "add": "table_input",
+     "as": "isolates"
+    },
+    {
+     "select": "isolates"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Tabular data"
+    },
+    {
+     "file": "table-file",
+     "label": "CSV, Excel, Stata, Parquet or PSMSL file",
+     "path": "data/mmc2.xlsx",
+     "dialog": "Tabular data"
+    },
+    {
+     "choose": "table-sheet",
+     "label": "Sheet",
+     "value": "genotypic data",
+     "dialog": "Tabular data"
+    },
+    {
+     "choose": "table-shape",
+     "label": "Shape of the file",
+     "value": "wide",
+     "shown": "Wide · one row per subject, a column per variable",
+     "dialog": "Tabular data"
+    },
+    {
+     "click": "#table-keys-choose",
+     "label": "Include these columns…",
+     "opens": "Key columns",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-keys-paste",
+     "label": "Columns to keep, pasted or typed",
+     "value": "supplier Name, patientID, laneid, outcome, coTTection_times, sample types [samplecollection.csv]samplecollection!$G$324, cre_esbl_vre, collection_date",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-keys-keep",
+     "label": "Keep these",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-keys-done",
+     "label": "Done",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-values-choose",
+     "label": "Choose value columns…",
+     "opens": "Value columns",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-values-paste",
+     "label": "Columns to keep, pasted or typed",
+     "value": "length of stay",
+     "dialog": "Value columns"
+    },
+    {
+     "click": "#table-values-keep",
+     "label": "Keep these",
+     "dialog": "Value columns"
+    },
+    {
+     "click": "#table-values-done",
+     "label": "Done",
+     "dialog": "Value columns"
+    },
+    {
+     "click": "#table-dialog #config-apply",
+     "label": "Apply",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "Isolates and their patients"
+    },
+    {
+     "click": "[data-label-form=\"table-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "source": {
+      "what": "EUCAST Clinical breakpoint tables, version 17.0, Enterobacterales: the breakpoints for the panel’s drugs, quoted with the row each comes from. © EUCAST; the table itself is not carried",
+      "names": [
+       "eucast-v17-breakpoints.csv"
+      ],
+      "from": "this repository, under data/"
+     }
+    },
+    {
+     "note": "EUCAST writes a breakpoint pair as S at most one number and R above another. Three of the panel’s drugs have none for Klebsiella, and the table says why. Trimethoprim-sulfamethoxazole’s are for trimethoprim alone."
+    },
+    {
+     "add": "table_input",
+     "as": "breakpoints"
+    },
+    {
+     "select": "breakpoints"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Tabular data"
+    },
+    {
+     "file": "table-file",
+     "label": "CSV, Excel, Stata, Parquet or PSMSL file",
+     "path": "data/eucast-v17-breakpoints.csv",
+     "dialog": "Tabular data"
+    },
+    {
+     "choose": "table-shape",
+     "label": "Shape of the file",
+     "value": "wide",
+     "shown": "Wide · one row per subject, a column per variable",
+     "dialog": "Tabular data"
+    },
+    {
+     "note": "A file this narrow lists its columns in the dialog: its words are proposed as keys and its numbers as values, as wanted here."
+    },
+    {
+     "click": "#table-dialog #config-apply",
+     "label": "Apply",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "EUCAST v17 breakpoints"
+    },
+    {
+     "click": "[data-label-form=\"table-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "note": "The first query makes one row per test, its bound split from its number, beside its drug’s breakpoints. above_S and above_R say how far the number lies above each breakpoint, so a rule can compare it with zero."
+    },
+    {
+     "add": "query_tables",
+     "as": "each"
+    },
+    {
+     "select": "each"
+    },
+    {
+     "fill": "query-label",
+     "label": "Label",
+     "value": "Each test, its bound and its number"
+    },
+    {
+     "click": "[data-label-form=\"query-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Query tables with SQL"
+    },
+    {
+     "fill": "query-count",
+     "label": "How many tables it reads",
+     "value": "2",
+     "dialog": "Query tables with SQL"
+    },
+    {
+     "fill": "query-text",
+     "label": "The query",
+     "value": "-- One row per isolate and drug. The bound (<=, >= or = for an exact reading) is split from its number;\n-- a drug the panel did not test (NA) and a drug with no breakpoint are left out.\n-- Trimethoprim-sulfamethoxazole's MIC is divided by 20: EUCAST gives it as trimethoprim, in the ratio 1:19.\nWITH tests AS (\n  SELECT laneid, 'Amikacin' AS drug, \"VitekMICAmikacin\" AS written, \"VitekSRAmikacin\" AS vitek FROM \"Susceptibility tests, one row per isolate\"\n  UNION ALL SELECT laneid, 'AmoxClav' AS drug, \"VitekMICAmoxClav\" AS written, \"VitekSRAmoxClav\" AS vitek FROM \"Susceptibility tests, one row per isolate\"\n  UNION ALL SELECT laneid, 'Ampicillin' AS drug, \"VitekMICAmpicillin\" AS written, \"VitekSRAmpicillin\" AS vitek FROM \"Susceptibility tests, one row per isolate\"\n  UNION ALL SELECT laneid, 'Aztreonam' AS drug, \"VitekMICAztreonam\" AS written, \"VitekSRAztreonam\" AS vitek FROM \"Susceptibility tests, one row per isolate\"\n  UNION ALL SELECT laneid, 'Cefalotin' AS drug, \"VitekMICCefalotin\" AS written, \"VitekSRCefalotin\" AS vitek FROM \"Susceptibility tests, one row per isolate\"\n  UNION ALL SELECT laneid, 'Cefepime' AS drug, \"VitekMICCefepime\" AS written, \"VitekSRCefepime\" AS vitek FROM \"Susceptibility tests, one row per isolate\"\n  UNION ALL SELECT laneid, 'Cefotaxime' AS drug, \"VitekMICCefotaxime\" AS written, \"VitekSRCefotaxime\" AS vitek FROM \"Susceptibility tests, one row per isolate\"\n  UNION ALL SELECT laneid, 'Cefoxitin' AS drug, \"VitekMICCefoxitin\" AS written, \"VitekSRCefoxitin\" AS vitek FROM \"Susceptibility tests, one row per isolate\"\n  UNION ALL SELECT laneid, 'Ceftazidime' AS drug, \"VitekMICCeftazidime\" AS written, \"VitekSRCeftazidime\" AS vitek FROM \"Susceptibility tests, one row per isolate\"\n  UNION ALL SELECT laneid, 'Cefuroxime' AS drug, \"VitekMICCefuroxime\" AS written, \"VitekSRCefuroxime\" AS vitek FROM \"Susceptibility tests, one row per isolate\"\n  UNION ALL SELECT laneid, 'CefuroximeAxetil' AS drug, \"VitekMICCefuroximeAxetil\" AS written, \"VitekSRCefuroximeAxetil\" AS vitek FROM \"Susceptibility tests, one row per isolate\"\n  UNION ALL SELECT laneid, 'Ciprofloxacin' AS drug, \"VitekMICCiprofloxacin\" AS written, \"VitekSRCiprofloxacin\" AS vitek FROM \"Susceptibility tests, one row per isolate\"\n  UNION ALL SELECT laneid, 'Ertapenem' AS drug, \"VitekMICErtapenem\" AS written, \"VitekSRErtapenem\" AS vitek FROM \"Susceptibility tests, one row per isolate\"\n  UNION ALL SELECT laneid, 'Gentamicin' AS drug, \"VitekMICGentamicin\" AS written, \"VitekSRGentamicin\" AS vitek FROM \"Susceptibility tests, one row per isolate\"\n  UNION ALL SELECT laneid, 'Meropenem' AS drug, \"VitekMICMeropenem\" AS written, \"VitekSRMeropenem\" AS vitek FROM \"Susceptibility tests, one row per isolate\"\n  UNION ALL SELECT laneid, 'PipTaz' AS drug, \"VitekMICPipTaz\" AS written, \"VitekSRPipTaz\" AS vitek FROM \"Susceptibility tests, one row per isolate\"\n  UNION ALL SELECT laneid, 'Tigecycline' AS drug, \"VitekMICTigecycline\" AS written, \"VitekSRTigecycline\" AS vitek FROM \"Susceptibility tests, one row per isolate\"\n  UNION ALL SELECT laneid, 'Tobramycin' AS drug, \"VitekMICTobramycin\" AS written, \"VitekSRTobramycin\" AS vitek FROM \"Susceptibility tests, one row per isolate\"\n  UNION ALL SELECT laneid, 'Trimethoprim' AS drug, \"VitekMICTrimethoprim\" AS written, \"VitekSRTrimethoprim\" AS vitek FROM \"Susceptibility tests, one row per isolate\"\n  UNION ALL SELECT laneid, 'TrimethoSulf' AS drug, \"VitekMICTrimethoSulf\" AS written, \"VitekSRTrimethoSulf\" AS vitek FROM \"Susceptibility tests, one row per isolate\"\n)\nSELECT t.laneid, t.drug, t.written,\n  CASE WHEN SUBSTR(t.written, 1, 2) IN ('<=', '>=') THEN SUBSTR(t.written, 1, 2) ELSE '=' END AS bound,\n  CAST(CASE WHEN SUBSTR(t.written, 1, 2) IN ('<=', '>=') THEN SUBSTR(t.written, 3) ELSE t.written END AS REAL) / b.divide_by AS mic,\n  b.S_at_most, b.R_above,\n  CAST(CASE WHEN SUBSTR(t.written, 1, 2) IN ('<=', '>=') THEN SUBSTR(t.written, 3) ELSE t.written END AS REAL) / b.divide_by - b.S_at_most AS above_S,\n  CAST(CASE WHEN SUBSTR(t.written, 1, 2) IN ('<=', '>=') THEN SUBSTR(t.written, 3) ELSE t.written END AS REAL) / b.divide_by - b.R_above AS above_R,\n  t.vitek\nFROM tests t JOIN \"EUCAST v17 breakpoints\" b ON b.drug = t.drug\nWHERE t.written <> 'NA' AND b.S_at_most IS NOT NULL",
+     "dialog": "Query tables with SQL"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Query tables with SQL"
+    },
+    {
+     "connect": {
+      "from": "tests",
+      "to": "each",
+      "port": "records"
+     }
+    },
+    {
+     "connect": {
+      "from": "breakpoints",
+      "to": "each",
+      "port": "records_2"
+     }
+    },
+    {
+     "add": "table_output",
+     "as": "each-shown"
+    },
+    {
+     "connect": {
+      "from": "each",
+      "to": "each-shown",
+      "port": "table"
+     }
+    },
+    {
+     "select": "each-shown"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "Each test, its bound and its number"
+    },
+    {
+     "run": true
+    },
+    {
+     "note": "Each number the query made is a concentration. Give it its unit, so a rule compares measurements."
+    },
+    {
+     "select": "each"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Query tables with SQL"
+    },
+    {
+     "fill": "[data-query-unit=\"mic\"]",
+     "label": "Unit of mic",
+     "value": "mg/L",
+     "dialog": "Query tables with SQL"
+    },
+    {
+     "fill": "[data-query-unit=\"S_at_most\"]",
+     "label": "Unit of S_at_most",
+     "value": "mg/L",
+     "dialog": "Query tables with SQL"
+    },
+    {
+     "fill": "[data-query-unit=\"R_above\"]",
+     "label": "Unit of R_above",
+     "value": "mg/L",
+     "dialog": "Query tables with SQL"
+    },
+    {
+     "fill": "[data-query-unit=\"above_S\"]",
+     "label": "Unit of above_S",
+     "value": "mg/L",
+     "dialog": "Query tables with SQL"
+    },
+    {
+     "fill": "[data-query-unit=\"above_R\"]",
+     "label": "Unit of above_R",
+     "value": "mg/L",
+     "dialog": "Query tables with SQL"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Query tables with SQL"
+    },
+    {
+     "note": "The rules read each test by its bound alone. An exact reading is S at or below the S breakpoint, R above the R breakpoint, I between. <=x is S only where x is at or below the S breakpoint; >=x is R only where x is above the R breakpoint. Anything else could lie on either side, and is not interpretable (NI)."
+    },
+    {
+     "add": "apply_ruleset",
+     "as": "read"
+    },
+    {
+     "select": "read"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Apply ruleset"
+    },
+    {
+     "choose": "ruleset-choice",
+     "label": "Ruleset",
+     "value": "authored",
+     "shown": "Write rules for this step",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#ruleset-config #config-apply",
+     "label": "Apply",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor #config-apply",
+     "label": "Apply",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "connect": {
+      "from": "each",
+      "to": "read",
+      "port": "subjects"
+     }
+    },
+    {
+     "select": "read"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Apply ruleset"
+    },
+    {
+     "note": "A rule compares a measurement only where its unit is stated: give the two distances theirs."
+    },
+    {
+     "fill": "[aria-label=\"Unit for above_S\"]",
+     "label": "Unit for above_S",
+     "value": "mg/L",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[aria-label=\"Unit for above_R\"]",
+     "label": "Unit for above_R",
+     "value": "mg/L",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add",
+     "label": "+ Add a rule",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "option": "bound",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "equals",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "=",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"0\"][data-group=\"0\"][data-part=\"add-condition\"]",
+     "label": "+ and",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"0\"][data-condition=\"1\"][data-part=\"field\"]",
+     "label": "Field",
+     "option": "above_S",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"0\"][data-condition=\"1\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "notGreaterThan",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-group=\"0\"][data-condition=\"1\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "0",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-then=\"0\"][data-part=\"predicate\"]",
+     "label": "Conclusion name",
+     "value": "eucast_v17",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-then=\"0\"][data-part=\"conclusion\"]",
+     "label": "Conclusion value",
+     "value": "S",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add",
+     "label": "+ Add a rule",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"1\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "option": "bound",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"1\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "equals",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"1\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "=",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"1\"][data-group=\"0\"][data-part=\"add-condition\"]",
+     "label": "+ and",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"1\"][data-group=\"0\"][data-condition=\"1\"][data-part=\"field\"]",
+     "label": "Field",
+     "option": "above_R",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"1\"][data-group=\"0\"][data-condition=\"1\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "greaterThan",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"1\"][data-group=\"0\"][data-condition=\"1\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "0",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"1\"][data-then=\"0\"][data-part=\"predicate\"]",
+     "label": "Conclusion name",
+     "value": "eucast_v17",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"1\"][data-then=\"0\"][data-part=\"conclusion\"]",
+     "label": "Conclusion value",
+     "value": "R",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add",
+     "label": "+ Add a rule",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"2\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "option": "bound",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"2\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "equals",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"2\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "=",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"2\"][data-group=\"0\"][data-part=\"add-condition\"]",
+     "label": "+ and",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"2\"][data-group=\"0\"][data-condition=\"1\"][data-part=\"field\"]",
+     "label": "Field",
+     "option": "above_S",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"2\"][data-group=\"0\"][data-condition=\"1\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "greaterThan",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"2\"][data-group=\"0\"][data-condition=\"1\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "0",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"2\"][data-group=\"0\"][data-part=\"add-condition\"]",
+     "label": "+ and",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"2\"][data-group=\"0\"][data-condition=\"2\"][data-part=\"field\"]",
+     "label": "Field",
+     "option": "above_R",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"2\"][data-group=\"0\"][data-condition=\"2\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "notGreaterThan",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"2\"][data-group=\"0\"][data-condition=\"2\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "0",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"2\"][data-then=\"0\"][data-part=\"predicate\"]",
+     "label": "Conclusion name",
+     "value": "eucast_v17",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"2\"][data-then=\"0\"][data-part=\"conclusion\"]",
+     "label": "Conclusion value",
+     "value": "I",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add",
+     "label": "+ Add a rule",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"3\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "option": "bound",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"3\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "equals",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"3\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "<=",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"3\"][data-group=\"0\"][data-part=\"add-condition\"]",
+     "label": "+ and",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"3\"][data-group=\"0\"][data-condition=\"1\"][data-part=\"field\"]",
+     "label": "Field",
+     "option": "above_S",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"3\"][data-group=\"0\"][data-condition=\"1\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "notGreaterThan",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"3\"][data-group=\"0\"][data-condition=\"1\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "0",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"3\"][data-then=\"0\"][data-part=\"predicate\"]",
+     "label": "Conclusion name",
+     "value": "eucast_v17",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"3\"][data-then=\"0\"][data-part=\"conclusion\"]",
+     "label": "Conclusion value",
+     "value": "S",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add",
+     "label": "+ Add a rule",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"4\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "option": "bound",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"4\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "equals",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"4\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": ">=",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"4\"][data-group=\"0\"][data-part=\"add-condition\"]",
+     "label": "+ and",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"4\"][data-group=\"0\"][data-condition=\"1\"][data-part=\"field\"]",
+     "label": "Field",
+     "option": "above_R",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"4\"][data-group=\"0\"][data-condition=\"1\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "greaterThan",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"4\"][data-group=\"0\"][data-condition=\"1\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "0",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"4\"][data-then=\"0\"][data-part=\"predicate\"]",
+     "label": "Conclusion name",
+     "value": "eucast_v17",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"4\"][data-then=\"0\"][data-part=\"conclusion\"]",
+     "label": "Conclusion value",
+     "value": "R",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add-otherwise",
+     "label": "+ Add an otherwise",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-otherwise=\"0\"][data-otherwise-part=\"column\"]",
+     "label": "Column the otherwise gives a value to",
+     "value": "eucast_v17",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-otherwise=\"0\"][data-otherwise-part=\"value\"]",
+     "label": "Value where no rule gave one",
+     "value": "NI",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor #config-apply",
+     "label": "Apply",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "ruleset-label",
+     "label": "Label",
+     "value": "Each test read against EUCAST v17, by its bound"
+    },
+    {
+     "click": "[data-label-form=\"ruleset-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "add": "table_output",
+     "as": "read-shown"
+    },
+    {
+     "connect": {
+      "from": "read",
+      "to": "read-shown",
+      "port": "table"
+     }
+    },
+    {
+     "select": "read-shown"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "Each test read against EUCAST v17, by its bound"
+    },
+    {
+     "run": true
+    },
+    {
+     "note": "The antibiogram of every isolate, as a laboratory would first count it."
+    },
+    {
+     "add": "query_tables",
+     "as": "all"
+    },
+    {
+     "connect": {
+      "from": "read",
+      "to": "all",
+      "port": "records"
+     }
+    },
+    {
+     "select": "all"
+    },
+    {
+     "fill": "query-label",
+     "label": "Label",
+     "value": "Antibiogram, all 357 isolates"
+    },
+    {
+     "click": "[data-label-form=\"query-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Query tables with SQL"
+    },
+    {
+     "fill": "query-text",
+     "label": "The query",
+     "value": "-- Per drug: how many tests read S, I, R and NI, and the share resistant among those read.\n-- NI is left out of the share. percent_R_panel is the share the panel itself called R.\nSELECT r.drug, COUNT(*) AS tested,\n  SUM(r.eucast_v17 = 'S') AS S, SUM(r.eucast_v17 = 'I') AS I, SUM(r.eucast_v17 = 'R') AS R, SUM(r.eucast_v17 = 'NI') AS NI,\n  ROUND(100.0 * SUM(r.eucast_v17 = 'R') / NULLIF(SUM(r.eucast_v17 IN ('S', 'I', 'R')), 0), 1) AS percent_R,\n  ROUND(100.0 * SUM(r.vitek = 'R') / COUNT(*), 1) AS percent_R_panel\nFROM \"Each test read against EUCAST v17, by its bound\" r\nGROUP BY r.drug\nORDER BY r.drug",
+     "dialog": "Query tables with SQL"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Query tables with SQL"
+    },
+    {
+     "add": "table_output",
+     "as": "all-shown"
+    },
+    {
+     "connect": {
+      "from": "all",
+      "to": "all-shown",
+      "port": "table"
+     }
+    },
+    {
+     "select": "all-shown"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "Antibiogram, all 357 isolates"
+    },
+    {
+     "run": true
+    },
+    {
+     "add": "table_output",
+     "as": "all-shown"
+    },
+    {
+     "connect": {
+      "from": "all",
+      "to": "all-shown",
+      "port": "table"
+     }
+    },
+    {
+     "select": "all-shown"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "Antibiogram, all 357 isolates"
+    },
+    {
+     "run": true
+    },
+    {
+     "note": "Where the two differ, the breakpoints changed after the panel’s calls were made, or the panel’s expert system overruled its own reading."
+    },
+    {
+     "add": "query_tables",
+     "as": "compare"
+    },
+    {
+     "connect": {
+      "from": "all",
+      "to": "compare",
+      "port": "records"
+     }
+    },
+    {
+     "select": "compare"
+    },
+    {
+     "fill": "query-label",
+     "label": "Label",
+     "value": "Share resistant, EUCAST v17 against the panel"
+    },
+    {
+     "click": "[data-label-form=\"query-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Query tables with SQL"
+    },
+    {
+     "fill": "query-text",
+     "label": "The query",
+     "value": "-- The share resistant two ways, one row each, so a chart can set them side by side.\nSELECT drug, 'EUCAST v17, by its bound' AS reading, percent_R FROM \"Antibiogram, all 357 isolates\"\nUNION ALL\nSELECT drug, 'The panel’s own call' AS reading, percent_R_panel FROM \"Antibiogram, all 357 isolates\"",
+     "dialog": "Query tables with SQL"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Query tables with SQL"
+    },
+    {
+     "add": "table_output",
+     "as": "compare-shown"
+    },
+    {
+     "connect": {
+      "from": "compare",
+      "to": "compare-shown",
+      "port": "table"
+     }
+    },
+    {
+     "select": "compare-shown"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "Share resistant, EUCAST v17 against the panel"
+    },
+    {
+     "run": true
+    },
+    {
+     "add": "table_output",
+     "as": "compare-shown"
+    },
+    {
+     "connect": {
+      "from": "compare",
+      "to": "compare-shown",
+      "port": "table"
+     }
+    },
+    {
+     "select": "compare-shown"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "Share resistant, EUCAST v17 against the panel"
+    },
+    {
+     "run": true
+    },
+    {
+     "note": "Each number the query made is a concentration. Give it its unit, so a rule compares measurements."
+    },
+    {
+     "select": "compare"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Query tables with SQL"
+    },
+    {
+     "fill": "[data-query-unit=\"percent_R\"]",
+     "label": "Unit of percent_R",
+     "value": "percent",
+     "dialog": "Query tables with SQL"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Query tables with SQL"
+    },
+    {
+     "add": "chart_output",
+     "as": "compare-chart"
+    },
+    {
+     "connect": {
+      "from": "compare",
+      "to": "compare-chart",
+      "port": "records"
+     }
+    },
+    {
+     "select": "compare-chart"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Chart"
+    },
+    {
+     "choose": "chart-key-column",
+     "label": "Category column",
+     "value": "drug",
+     "dialog": "Chart"
+    },
+    {
+     "choose": "chart-panels-by",
+     "label": "One panel per",
+     "value": "reading",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-title",
+     "label": "Chart title",
+     "value": "K. pneumoniae, two ICUs in Hanoi, 2017: share resistant by drug, 357 isolates",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-source-note",
+     "label": "Source / method note",
+     "value": "Pham and others, Lancet Microbe 2023, appendix 2 (CC BY 4.0). EUCAST Clinical breakpoint tables v17.0, read by the MIC’s bound alone; not interpretable left out.",
+     "dialog": "Chart"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-label",
+     "label": "Label",
+     "value": "Share resistant by drug"
+    },
+    {
+     "click": "[data-label-form=\"chart-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "run": true
+    },
+    {
+     "note": "Counting every isolate counts a patient once for each swab. An antibiogram counts each patient’s first isolate. Most patients have more than one on their first day, one from each plate, so the order is stated before any result is seen."
+    },
+    {
+     "add": "query_tables",
+     "as": "ranked"
+    },
+    {
+     "connect": {
+      "from": "isolates",
+      "to": "ranked",
+      "port": "records"
+     }
+    },
+    {
+     "select": "ranked"
+    },
+    {
+     "fill": "query-label",
+     "label": "Label",
+     "value": "Each patient's isolates, ranked"
+    },
+    {
+     "click": "[data-label-form=\"query-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Query tables with SQL"
+    },
+    {
+     "fill": "query-text",
+     "label": "The query",
+     "value": "-- Each patient's isolates, the bed spaces left out, ranked: the earliest round first, then sputum, urine and pus\n-- before stool, then the ESBL plate before the carbapenem plate. The rank looks at nothing the test found.\nSELECT laneid, patientID,\n  CASE WHEN patientID LIKE 'BM%' THEN 'Bach Mai' ELSE 'National Hospital for Tropical Diseases' END AS hospital,\n  CAST(SUBSTR(coTTection_times, 2) AS INTEGER) * 100\n  + CASE \"sample types [samplecollection.csv]samplecollection!$G$324\" WHEN 'SP' THEN 0 WHEN 'UR' THEN 1 WHEN 'PS' THEN 2 ELSE 3 END * 10\n  + CASE cre_esbl_vre WHEN 'ESBL' THEN 0 ELSE 1 END AS rank\nFROM \"Isolates and their patients\"\nWHERE \"sample types [samplecollection.csv]samplecollection!$G$324\" <> 'ENV'",
+     "dialog": "Query tables with SQL"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Query tables with SQL"
+    },
+    {
+     "add": "table_output",
+     "as": "ranked-shown"
+    },
+    {
+     "connect": {
+      "from": "ranked",
+      "to": "ranked-shown",
+      "port": "table"
+     }
+    },
+    {
+     "select": "ranked-shown"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "Each patient's isolates, ranked"
+    },
+    {
+     "run": true
+    },
+    {
+     "add": "table_output",
+     "as": "ranked-shown"
+    },
+    {
+     "connect": {
+      "from": "ranked",
+      "to": "ranked-shown",
+      "port": "table"
+     }
+    },
+    {
+     "select": "ranked-shown"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "Each patient's isolates, ranked"
+    },
+    {
+     "run": true
+    },
+    {
+     "note": "Keep the isolate with the smallest rank in each patient."
+    },
+    {
+     "add": "select_rows",
+     "as": "first"
+    },
+    {
+     "connect": {
+      "from": "ranked",
+      "to": "first",
+      "port": "records"
+     }
+    },
+    {
+     "select": "first"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Select rows by value"
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "patientID",
+     "dialog": "Select rows by value"
+    },
+    {
+     "choose": "select-mode",
+     "label": "Keep",
+     "value": "first",
+     "dialog": "Select rows by value"
+    },
+    {
+     "note": "A number column is offered once the first rows are asked for: choose rank now."
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "rank",
+     "dialog": "Select rows by value"
+    },
+    {
+     "fill": "select-first-n",
+     "label": "How many rows",
+     "value": "1",
+     "dialog": "Select rows by value"
+    },
+    {
+     "choose": "select-first-order",
+     "label": "With the",
+     "value": "smallest",
+     "dialog": "Select rows by value"
+    },
+    {
+     "choose": "select-first-within",
+     "label": "In each value of (optional)",
+     "value": "patientID",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Select rows by value"
+    },
+    {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "Each patient's first isolate"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "note": "The antibiogram again, one isolate per patient, for each hospital."
+    },
+    {
+     "add": "query_tables",
+     "as": "byhosp"
+    },
+    {
+     "select": "byhosp"
+    },
+    {
+     "fill": "query-label",
+     "label": "Label",
+     "value": "Antibiogram, first isolate per patient, by hospital"
+    },
+    {
+     "click": "[data-label-form=\"query-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Query tables with SQL"
+    },
+    {
+     "fill": "query-count",
+     "label": "How many tables it reads",
+     "value": "2",
+     "dialog": "Query tables with SQL"
+    },
+    {
+     "fill": "query-text",
+     "label": "The query",
+     "value": "-- The same counts for each patient's first isolate, by hospital and for both together.\nWITH firsts AS (\n  SELECT f.hospital, r.* FROM \"Each patient's first isolate\" f JOIN \"Each test read against EUCAST v17, by its bound\" r ON r.laneid = f.laneid\n  UNION ALL\n  SELECT 'Both hospitals', r.* FROM \"Each patient's first isolate\" f JOIN \"Each test read against EUCAST v17, by its bound\" r ON r.laneid = f.laneid\n)\nSELECT r.hospital, r.drug, COUNT(*) AS tested,\n  SUM(r.eucast_v17 = 'S') AS S, SUM(r.eucast_v17 = 'I') AS I, SUM(r.eucast_v17 = 'R') AS R, SUM(r.eucast_v17 = 'NI') AS NI,\n  ROUND(100.0 * SUM(r.eucast_v17 = 'R') / NULLIF(SUM(r.eucast_v17 IN ('S', 'I', 'R')), 0), 1) AS percent_R,\n  ROUND(100.0 * SUM(r.vitek = 'R') / COUNT(*), 1) AS percent_R_panel\nFROM firsts r\nGROUP BY r.hospital, r.drug\nORDER BY r.hospital, r.drug",
+     "dialog": "Query tables with SQL"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Query tables with SQL"
+    },
+    {
+     "connect": {
+      "from": "first",
+      "to": "byhosp",
+      "port": "records"
+     }
+    },
+    {
+     "connect": {
+      "from": "read",
+      "to": "byhosp",
+      "port": "records_2"
+     }
+    },
+    {
+     "add": "table_output",
+     "as": "byhosp-shown"
+    },
+    {
+     "connect": {
+      "from": "byhosp",
+      "to": "byhosp-shown",
+      "port": "table"
+     }
+    },
+    {
+     "select": "byhosp-shown"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "Antibiogram, first isolate per patient, by hospital"
+    },
+    {
+     "run": true
+    }
+   ]
+  }
+ ]
+}
