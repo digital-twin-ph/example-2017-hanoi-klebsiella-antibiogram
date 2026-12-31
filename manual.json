@@ -390,6 +390,9 @@
      "dialog": "Query tables with SQL"
     },
     {
+     "run": true
+    },
+    {
      "note": "The rules read each test by its bound alone. An exact reading is S at or below the S breakpoint, R above the R breakpoint, I between. <=x is S only where x is at or below the S breakpoint; >=x is R only where x is above the R breakpoint. Anything else could lie on either side, and is not interpretable (NI)."
     },
     {
@@ -435,21 +438,6 @@
      "click": "#configure-step",
      "label": "Configure…",
      "opens": "Apply ruleset"
-    },
-    {
-     "note": "A rule compares a measurement only where its unit is stated: give the two distances theirs."
-    },
-    {
-     "fill": "[aria-label=\"Unit for above_S\"]",
-     "label": "Unit for above_S",
-     "value": "mg/L",
-     "dialog": "Apply ruleset"
-    },
-    {
-     "fill": "[aria-label=\"Unit for above_R\"]",
-     "label": "Unit for above_R",
-     "value": "mg/L",
-     "dialog": "Apply ruleset"
     },
     {
      "click": "#rule-editor-add",
@@ -1012,6 +1000,9 @@
      "dialog": "Query tables with SQL"
     },
     {
+     "run": true
+    },
+    {
      "add": "chart_output",
      "as": "compare-chart"
     },
@@ -1178,21 +1169,6 @@
      "click": "#configure-step",
      "label": "Configure…",
      "opens": "Select rows by value"
-    },
-    {
-     "choose": "select-key",
-     "label": "Key column to choose by",
-     "value": "patientID",
-     "dialog": "Select rows by value"
-    },
-    {
-     "choose": "select-mode",
-     "label": "Keep",
-     "value": "first",
-     "dialog": "Select rows by value"
-    },
-    {
-     "note": "A number column is offered once the first rows are asked for: choose rank now."
     },
     {
      "choose": "select-key",

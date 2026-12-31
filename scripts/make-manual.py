@@ -56,6 +56,7 @@ def query(as_, inputs, sql, lab, why, units=None):
         for column, unit in units.items():
             s(fill=f'[data-query-unit="{column}"]', label=f'Unit of {column}', value=unit, dialog='Query tables with SQL')
         s(click='#config-apply', label='Apply', dialog='Query tables with SQL')
+        s(run=True)
 
 def show(as_, from_, lab):
     s(add='table_output', **{'as': as_}); s(connect={'from': from_, 'to': as_, 'port': 'table'})
@@ -113,9 +114,6 @@ s(click='#ruleset-config #config-apply', label='Apply', dialog='Apply ruleset')
 s(click='#rule-editor #config-apply', label='Apply', dialog='Apply ruleset')
 s(connect={'from': 'each', 'to': 'read', 'port': 'subjects'}); s(select='read')
 s(click='#configure-step', label='Configure\u2026', opens='Apply ruleset')
-note('A rule compares a measurement only where its unit is stated: give the two distances theirs.')
-for column in ('above_S', 'above_R'):
-    s(fill=f'[aria-label="Unit for {column}"]', label=f'Unit for {column}', value='mg/L', dialog='Apply ruleset')
 RULES = [([('bound', 'equals', '='), ('above_S', 'notGreaterThan', '0')], 'S'),
          ([('bound', 'equals', '='), ('above_R', 'greaterThan', '0')], 'R'),
          ([('bound', 'equals', '='), ('above_S', 'greaterThan', '0'), ('above_R', 'notGreaterThan', '0')], 'I'),
@@ -175,9 +173,6 @@ query('ranked', ['isolates'],
 note('Keep the isolate with the smallest rank in each patient.')
 s(add='select_rows', **{'as': 'first'}); s(connect={'from': 'ranked', 'to': 'first', 'port': 'records'}); s(select='first')
 s(click='#configure-step', label='Configure\u2026', opens='Select rows by value')
-s(choose='select-key', label='Key column to choose by', value='patientID', dialog='Select rows by value')
-s(choose='select-mode', label='Keep', value='first', dialog='Select rows by value')
-note('A number column is offered once the first rows are asked for: choose rank now.')
 s(choose='select-key', label='Key column to choose by', value='rank', dialog='Select rows by value')
 s(fill='select-first-n', label='How many rows', value='1', dialog='Select rows by value')
 s(choose='select-first-order', label='With the', value='smallest', dialog='Select rows by value')
